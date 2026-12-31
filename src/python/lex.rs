@@ -142,9 +142,23 @@ impl<'a> Lexer<'a> {
                 '"' | '\'' => self.string(),
                 c if c.is_ascii_digit() => self.number(),
                 c if is_name_start(c) => self.name_or_string(),
+                '\\' => self.continuation(),
                 _ => self.operator(),
             }
         }
+    }
+
+    /// Explicit line continuation: `\` + newline joins two physical lines into one logical line,
+    /// so no Newline token may be emitted for it. A backslash anywhere else is invalid Python.
+    fn continuation(&mut self) {
+        if matches!(self.peek_at(1), Some('\n')) {
+            self.bump();
+            self.bump();
+            return;
+        }
+        let (sl, sc) = (self.line, self.col);
+        self.error((sl, sc), (sl, sc + 1), "unexpected '\\'");
+        self.bump();
     }
 
     /// `name`, or a string literal whose prefix (`r`, `f`, `b`, `u`, pairs) ran into the quote.
@@ -445,6 +459,21 @@ mod tests {
         assert!(k.contains(&(Kind::Num, "1".into())));
         assert!(k.contains(&(Kind::Op, ".".into())));
         assert!(k.contains(&(Kind::Num, "2.5".into())));
+    }
+
+    #[test]
+    fn backslash_continuation_joins_lines_without_a_newline_token() {
+        // Legal Python since forever: `x = 1 + \` newline `2` is one logical line.
+        let out = lex("x = 1 + \\\n    2\ny = 3");
+        assert!(out.errors.is_empty(), "{:?}", out.errors);
+        let newlines = out.tokens.iter().filter(|t| t.kind == Kind::Newline).count();
+        assert_eq!(newlines, 1, "the continuation must not emit a Newline token");
+    }
+
+    #[test]
+    fn stray_backslash_is_still_an_error() {
+        let out = lex("x = \\y");
+        assert!(out.errors.iter().any(|e| e.message.contains("unexpected")));
     }
 
     #[test]
