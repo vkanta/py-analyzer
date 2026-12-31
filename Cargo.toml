@@ -1,0 +1,12 @@
+[package]
+name = "py-analyzer"
+version = "0.1.0"
+edition = "2021"
+description = "A diagnostics-only Python language server: disk is the source of truth, so it never goes stale"
+
+[dependencies]
+serde_json = "1"
+
+[[bin]]
+name = "py-analyzer"
+path = "src/main.rs"
