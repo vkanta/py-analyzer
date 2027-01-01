@@ -1,7 +1,7 @@
 # py-analyzer
 
 A diagnostics-only Python language server in Rust, built to mirror the behaviour that makes
-rust-analyzer trustworthy inside [re](../re): **disk is the source of truth**, so its diagnostics
+rust-analyzer trustworthy inside [re](https://github.com/vkanta/re): **disk is the source of truth**, so its diagnostics
 can never go stale behind a file edited by a tool.
 
 ## Why it exists
