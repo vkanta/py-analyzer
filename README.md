@@ -84,3 +84,18 @@ args = ["--stdio"]
 - `src/python/lex.rs` — tokenizer: strings with prefixes/triples/raws, numbers, operators,
   bracket tracking with recovery.
 - `src/python/checks.rs` — the diagnostic rules above.
+## License & authorship
+
+Copyright © 2026 **Vasileios Kantartzis** ([vkanta@yahoo.com](mailto:vkanta@yahoo.com)).
+Licensed under the [Apache License, Version 2.0](LICENSE).
+
+This is Vasileios Kantartzis's work. It was developed with AI assistance, including the
+Qwen4 model, under his direction.
+
+If you copy, fork, modify or redistribute this project, the license requires you to:
+
+- keep the [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) files, and the copyright notice, with the code;
+- state prominently in every file you change that you changed it;
+- keep the attribution in `NOTICE` in any distribution of a derivative work (Apache-2.0, section 4(d)).
+
+The license text in this repository is authoritative; the list above is a summary.
